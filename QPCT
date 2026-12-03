@@ -1,0 +1,1 @@
+dataSource.name contains 'Corelight' unmapped.curve matches '(?i)secp384r1' | let zone = dst_endpoint.ip matches '^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)' ? 'internal-server' : 'outbound-internet' | group sessions = count(), clients = estimate_distinct(src_endpoint.ip) by zone, dst_endpoint.ip, dst_endpoint.port, unmapped.server_name | sort -sessions | limit 25
