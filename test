@@ -32,3 +32,21 @@ glob_scan_max_depth = 6
 '\\server\share\folder' = "write"
 # Also allow the mapped letter when a tool uses Z: rather than the server path.
 'Z:\' = "write"
+
+# Extra paths Codex cannot read, even inside an allowed folder.
+[permissions.filesystem]
+deny_read = [
+  # SSH keys: C:\Users\<username>\.ssh
+  "~/.ssh",
+  # Azure sign-in files: C:\Users\<username>\.azure
+  "~/.azure",
+  # AWS keys: C:\Users\<username>\.aws
+  "~/.aws",
+  # Kubernetes credentials: C:\Users\<username>\.kube
+  "~/.kube",
+  # Password files inside Work
+  "~/Work/**/.env*",
+  # Certificate and key files inside Work
+  "~/Work/**/*.pem",
+  "~/Work/**/*.p12",
+]
