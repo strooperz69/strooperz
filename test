@@ -12,3 +12,23 @@ glob_scan_max_depth = 6
 ":slash_tmp" = "deny"
 # Read and change files only in this user's Work folder: C:\Users\<username>\Work
 "~/Work" = "write"
+
+
+# File rules for profile-work: what Codex may read and change.
+[permissions.profile-work.filesystem]
+# How many folder levels deep to search for ** deny rules. This grants no access.
+glob_scan_max_depth = 6
+# Close the whole disk, then reopen only the lines below.
+":root" = "deny"
+# Read system and tool files needed to run programs. No changes there.
+":minimal" = "read"
+# No access to the temp folder.
+":tmpdir" = "deny"
+# No access to /tmp on Linux, macOS, and WSL.
+":slash_tmp" = "deny"
+# Read and change files only in this user's Work folder: C:\Users\<username>\Work
+"~/Work" = "write"
+# Read and change files on this shared folder. The sandbox may not see a mapped drive letter.
+'\\server\share\folder' = "write"
+# Also allow the mapped letter when a tool uses Z: rather than the server path.
+'Z:\' = "write"
