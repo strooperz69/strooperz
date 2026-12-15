@@ -6,3 +6,11 @@
 # No entries are listed, so no catalog source is allowed.
 [marketplaces]
 restrict_to_allowed_sources = true
+
+# Commands that start with these words get an extra check.
+# decision can be "prompt" (ask the user) or "forbidden" (block it).
+[rules]
+prefix_rules = [
+  # git push asks the user before it runs. Other git commands are not covered.
+  { pattern = [{ token = "git" }, { token = "push" }], decision = "prompt", justification = "Review the destination before publishing." },
+]
