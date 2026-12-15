@@ -50,3 +50,43 @@ deny_read = [
   "~/Work/**/*.pem",
   "~/Work/**/*.p12",
 ]
+
+# Lock each feature on or off. A missing line is not a lock.
+[features]
+# ChatGPT apps and connectors, such as Slack. These can send data off the machine.
+apps = false
+plugins = false
+# Stop users from sharing a plugin they built, and stop Codex from suggesting plugins.
+plugin_sharing = false
+recommended_plugins = false
+tool_suggest = false
+# Interactive add-ons served by an MCP server, and prompts to install skill dependencies.
+enable_mcp_apps = false
+skill_mcp_dependency_install = false
+
+# Saved memories and computer-use history. Both can retain work from earlier sessions.
+memories = false
+external_agent_memory_import = false
+chronicle = false
+
+# Browsers stay off: the built-in pane, agent browser control, the browser extension,
+# and full Chrome debugging access.
+in_app_browser = false
+browser_use = false
+browser_use_external = false
+browser_use_full_cdp_access = false
+# Desktop apps stay available. The allow list below still decides which apps.
+computer_use = true
+
+# Image generation, the CLI /voice command, and a separate web-search path.
+image_generation = false
+realtime_conversation = false
+standalone_web_search = false
+
+# The user reviews approval prompts. Codex does not approve them on its own.
+guardian_approval = false
+guardianv2 = false
+
+# Bundled project runtimes, and scripts that run on Codex events.
+workspace_dependencies = false
+hooks = false
